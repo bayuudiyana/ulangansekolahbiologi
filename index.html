@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Latihan Soal Biologi – US 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#16a34a;--green-light:#dcfce7;--green-dark:#15803d;
+  --blue:#2563eb;--blue-light:#dbeafe;
+  --red:#dc2626;--red-light:#fee2e2;
+  --yellow:#f59e0b;--yellow-light:#fef3c7;
+  --bg:#f0fdf4;--card:#fff;--text:#1a2e1a;--muted:#6b7280;
+  --border:#e2e8f0;--radius:16px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* ── HEADER ── */
+.header{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;padding:2rem 1.5rem;text-align:center;}
+.header h1{font-size:1.6rem;font-weight:800;margin-bottom:0.3rem;}
+.header p{font-size:0.9rem;opacity:0.85;}
+.badge{display:inline-block;background:rgba(255,255,255,0.2);border-radius:99px;padding:0.3rem 1rem;font-size:0.8rem;font-weight:600;margin-top:0.5rem;}
+
+/* ── PROGRESS ── */
+.progress-wrap{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border);padding:0.75rem 1.5rem;display:flex;align-items:center;gap:1rem;}
+.progress-bar-bg{flex:1;height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:99px;transition:width 0.4s ease;}
+.progress-text{font-size:0.8rem;font-weight:700;color:var(--green);white-space:nowrap;}
+
+/* ── CONTAINER ── */
+.container{max-width:780px;margin:0 auto;padding:1.5rem;}
+
+/* ── QUESTION CARD ── */
+.q-card{background:var(--card);border-radius:var(--radius);border:2px solid var(--border);padding:1.5rem;margin-bottom:1.2rem;transition:border-color 0.2s;}
+.q-card.answered{border-color:#bbf7d0;}
+.q-num{font-size:0.72rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;}
+.q-topic{font-size:0.72rem;color:var(--muted);margin-bottom:0.6rem;}
+.q-text{font-size:0.95rem;font-weight:600;line-height:1.6;margin-bottom:1rem;}
+.q-stimulus{background:#f8fafc;border-left:3px solid var(--green);border-radius:8px;padding:0.8rem 1rem;font-size:0.85rem;line-height:1.6;color:#374151;margin-bottom:1rem;}
+
+/* ── OPTIONS ── */
+.options{display:flex;flex-direction:column;gap:0.5rem;}
+.opt{display:flex;align-items:flex-start;gap:0.75rem;padding:0.75rem 1rem;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;transition:all 0.15s;font-size:0.88rem;line-height:1.5;}
+.opt:hover{border-color:var(--green);background:var(--green-light);}
+.opt.selected{border-color:var(--blue);background:var(--blue-light);}
+.opt.correct{border-color:var(--green);background:var(--green-light);}
+.opt.wrong{border-color:var(--red);background:var(--red-light);}
+.opt-letter{min-width:24px;height:24px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;transition:background 0.15s;}
+.opt.selected .opt-letter{background:var(--blue);color:#fff;}
+.opt.correct .opt-letter{background:var(--green);color:#fff;}
+.opt.wrong .opt-letter{background:var(--red);color:#fff;}
+
+/* ── EXPLANATION ── */
+.explanation{margin-top:0.8rem;padding:0.8rem 1rem;background:#f0fdf4;border-radius:8px;font-size:0.83rem;color:#166534;line-height:1.6;display:none;}
+.explanation.show{display:block;}
+.explanation strong{display:block;margin-bottom:0.2rem;}
+
+/* ── SUBMIT ── */
+.submit-area{text-align:center;padding:2rem 0;}
+.btn-submit{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;border:none;border-radius:99px;padding:1rem 3rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(22,163,74,0.3);transition:transform 0.15s,box-shadow 0.15s;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(22,163,74,0.4);}
+.btn-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+/* ── RESULT ── */
+.result-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;padding:1rem;}
+.result-overlay.show{display:flex;}
+.result-box{background:#fff;border-radius:24px;padding:2.5rem 2rem;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.result-emoji{font-size:4rem;margin-bottom:0.5rem;display:block;}
+.result-title{font-size:1.6rem;font-weight:800;margin-bottom:0.3rem;}
+.result-score{font-size:3.5rem;font-weight:800;color:var(--green);line-height:1;}
+.result-sub{color:var(--muted);font-size:0.9rem;margin:0.4rem 0 1.2rem;}
+.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;margin:1.2rem 0;}
+.stat-box{background:var(--bg);border-radius:12px;padding:0.8rem 0.5rem;}
+.stat-num{font-size:1.4rem;font-weight:800;}
+.stat-label{font-size:0.72rem;color:var(--muted);font-weight:600;}
+.rank-badge{display:inline-block;padding:0.5rem 1.5rem;border-radius:99px;font-weight:800;font-size:1rem;margin-bottom:1rem;}
+.btn-review{background:var(--green);color:#fff;border:none;border-radius:99px;padding:0.8rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:0.5rem;}
+
+@media(max-width:500px){
+  .header h1{font-size:1.3rem;}
+  .q-text{font-size:0.9rem;}
+  .result-score{font-size:2.8rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🔬 Latihan Soal Biologi</h1>
+  <p>Ujian Sekolah 2025/2026</p>
+  <span class="badge">40 Soal Pilihan Ganda</span>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+  <div class="progress-text" id="progressText">0 / 40</div>
+</div>
+
+<div class="container" id="quizContainer"></div>
+
+<div class="submit-area">
+  <button class="btn-submit" id="btnSubmit" onclick="submitQuiz()">Kumpulkan Jawaban 📝</button>
+  <div style="font-size:0.8rem;color:var(--muted);margin-top:0.8rem;" id="submitHint">Jawab semua soal terlebih dahulu</div>
+</div>
+
+<!-- Result -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-box">
+    <span class="result-emoji" id="resEmoji">🎉</span>
+    <div class="result-title" id="resTitle">Hasil Ujian</div>
+    <div class="result-score" id="resScore">0</div>
+    <div class="result-sub" id="resSub">dari 100</div>
+    <div class="rank-badge" id="resBadge">–</div>
+    <div class="result-stats">
+      <div class="stat-box"><div class="stat-num" style="color:var(--green)" id="resBenar">0</div><div class="stat-label">✅ Benar</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--red)" id="resSalah">0</div><div class="stat-label">❌ Salah</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--yellow)" id="resKosong">0</div><div class="stat-label">⬜ Kosong</div></div>
+    </div>
+    <button class="btn-review" onclick="closeResult()">Lihat Pembahasan 🔍</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  // 1
+  {topic:"Bioteknologi & Cabang Biologi",
+   text:"Cabang biologi yang mempelajari hubungan antara makhluk hidup dengan lingkungannya disebut…",
+   opts:["Ekologi","Morfologi","Taksonomi","Fisiologi","Anatomi"],
+   ans:0,
+   exp:"Ekologi adalah cabang biologi yang mempelajari hubungan timbal balik antara makhluk hidup dengan lingkungannya."},
+  // 2
+  {topic:"Cabang Ilmu Biologi",
+   text:"Seorang ilmuwan meneliti struktur dan fungsi sel saraf manusia. Cabang biologi yang paling tepat untuk bidang penelitian tersebut adalah…",
+   opts:["Histologi","Sitologi","Neurologi","Embriologi","Genetika"],
+   ans:1,
+   exp:"Sitologi adalah cabang biologi yang mempelajari sel, termasuk struktur dan fungsi sel secara detail."},
+  // 3
+  {topic:"Keanekaragaman Hayati",
+   text:"Perbedaan warna bulu pada ayam kampung dalam satu kandang merupakan contoh keanekaragaman hayati pada tingkat…",
+   opts:["Gen","Spesies","Ekosistem","Filum","Kingdom"],
+   ans:0,
+   exp:"Keanekaragaman gen terjadi pada individu dalam satu spesies yang sama, ditunjukkan dengan variasi sifat seperti warna bulu."},
+  // 4
+  {topic:"Ekosistem & Bioma",
+   text:"Bioma yang dicirikan oleh pohon-pohon besar berdaun lebar, curah hujan tinggi sepanjang tahun, dan keanekaragaman spesies sangat tinggi adalah…",
+   opts:["Hutan gugur","Sabana","Hutan hujan tropis","Taiga","Tundra"],
+   ans:2,
+   exp:"Hutan hujan tropis memiliki curah hujan >2000 mm/tahun, suhu stabil, dan merupakan bioma dengan keanekaragaman hayati tertinggi."},
+  // 5
+  {topic:"Virus & Ciri-ciri",
+   text:"Berikut ini yang BUKAN merupakan ciri-ciri virus adalah…",
+   opts:["Hanya memiliki satu jenis asam nukleat","Dapat dikristalkan","Memiliki ribosom untuk sintesis protein","Bersifat aseluler","Hanya dapat bereplikasi dalam sel inang"],
+   ans:2,
+   exp:"Virus tidak memiliki ribosom. Ribosom adalah organel sel yang dimiliki oleh makhluk hidup seluler, bukan virus."},
+  // 6
+  {topic:"Pertumbuhan Sekunder Tumbuhan",
+   stimulus:"Pada pengamatan penampang melintang batang dikotil, ditemukan lapisan sel yang aktif membelah di antara xilem dan floem.",
+   text:"Lapisan sel tersebut adalah kambium. Aktivitas kambium ke arah dalam akan membentuk…",
+   opts:["Floem sekunder","Xilem sekunder","Korteks","Epidermis","Endodermis"],
+   ans:1,
+   exp:"Kambium bersifat bifasial: ke arah dalam membentuk xilem sekunder, ke arah luar membentuk floem sekunder."},
+  // 7
+  {topic:"Tumbuhan Lumut (Bryophyta)",
+   text:"Ciri khas tumbuhan lumut yang membedakannya dari tumbuhan paku adalah…",
+   opts:["Berklorofil","Belum memiliki berkas pembuluh (akar, batang, daun sejati)","Bereproduksi dengan spora","Hidup di tempat lembap","Mengalami metagenesis"],
+   ans:1,
+   exp:"Tumbuhan lumut adalah tumbuhan talus (belum memiliki berkas pengangkut dan organ sejati), berbeda dengan tumbuhan paku yang sudah memiliki berkas pembuluh."},
+  // 8
+  {topic:"Klasifikasi & Kunci Determinasi",
+   text:"Dalam kunci determinasi, jika suatu hewan memiliki ciri: bertulang belakang, berdarah panas, berbulu, dan menyusui anaknya, maka hewan tersebut termasuk kelas…",
+   opts:["Reptilia","Aves","Mammalia","Amphibia","Pisces"],
+   ans:2,
+   exp:"Mammalia dicirikan dengan: berdarah panas, tubuh berbulu, melahirkan anak (vivipar), dan menyusui anaknya."},
+  // 9
+  {topic:"Tata Nama Ilmiah",
+   text:"Penulisan nama ilmiah padi yang benar sesuai kaidah binomial nomenklatur adalah…",
+   opts:["oryza sativa","Oryza Sativa","Oryza sativa","ORYZA SATIVA","oryza Sativa"],
+   ans:2,
+   exp:"Binomial nomenklatur: genus ditulis kapital di awal (Oryza), spesies ditulis huruf kecil (sativa), dicetak miring atau digarisbawahi."},
+  // 10
+  {topic:"Ekosistem & Aliran Energi",
+   text:"Urutan rantai makanan yang benar di ekosistem sawah adalah…",
+   opts:["Padi → tikus → ular → elang → pengurai","Elang → ular → tikus → padi","Pengurai → padi → tikus → ular → elang","Tikus → padi → ular → elang","Padi → elang → ular → tikus"],
+   ans:0,
+   exp:"Rantai makanan dimulai dari produsen (padi) → konsumen I (tikus) → konsumen II (ular) → konsumen III (elang) → pengurai."},
+  // 11
+  {topic:"Konservasi & Ekosistem Pesisir",
+   stimulus:"Indonesia memiliki ekosistem mangrove yang luas namun terus berkurang akibat alih fungsi lahan menjadi tambak dan pemukiman.",
+   text:"Upaya konservasi yang paling tepat untuk menjaga ekosistem mangrove adalah…",
+   opts:["Melarang seluruh aktivitas manusia di sekitar mangrove","Melakukan reboisasi mangrove dan penetapan kawasan lindung","Mengubah seluruh mangrove menjadi taman nasional tertutup","Memindahkan semua hewan mangrove ke kebun binatang","Menggunakan pestisida untuk mencegah hama mangrove"],
+   ans:1,
+   exp:"Konservasi mangrove yang efektif mencakup reboisasi, penetapan kawasan lindung, dan pengelolaan berkelanjutan yang tetap melibatkan masyarakat lokal."},
+  // 12
+  {topic:"Siklus Biogeokimia",
+   text:"Dalam siklus fosfor, unsur fosfor dapat kembali ke tanah melalui proses…",
+   opts:["Fiksasi nitrogen oleh bakteri","Dekomposisi bahan organik oleh pengurai","Presipitasi air hujan","Fotosintesis tumbuhan","Respirasi seluler hewan"],
+   ans:1,
+   exp:"Fosfor kembali ke tanah melalui dekomposisi bahan organik (hewan dan tumbuhan mati) oleh organisme pengurai (dekomposer)."},
+  // 13
+  {topic:"Jaringan Tumbuhan (Meristem)",
+   text:"Jaringan meristem yang terdapat di ujung akar dan ujung batang dan bertanggung jawab atas pertumbuhan primer disebut meristem…",
+   opts:["Lateral","Interkalar","Apikal","Vaskular","Gabus"],
+   ans:2,
+   exp:"Meristem apikal berada di ujung akar dan ujung batang, menyebabkan pertumbuhan memanjang (pertumbuhan primer)."},
+  // 14
+  {topic:"Jaringan Penunjang (Kolenkim)",
+   stimulus:"Pada pengamatan mikroskop jaringan tumbuhan, ditemukan sel-sel hidup dengan penebalan dinding sel di sudut-sudut sel, terutama pada tangkai daun muda.",
+   text:"Jaringan yang dimaksud adalah…",
+   opts:["Parenkim","Sklerenkim","Kolenkim","Epidermis","Endodermis"],
+   ans:2,
+   exp:"Kolenkim adalah jaringan penunjang dengan sel-sel hidup dan penebalan dinding di sudut sel. Berfungsi menyokong organ muda yang masih tumbuh."},
+  // 15
+  {topic:"Sistem Gerak – Kerja Otot",
+   text:"Gerakan menekuk siku (fleksi) dan meluruskan siku (ekstensi) melibatkan kerja otot secara…",
+   opts:["Sinergis","Antagonis","Tonus","Tetanus","Kontraksi isometrik"],
+   ans:1,
+   exp:"Antagonis berarti dua otot bekerja berlawanan. Saat fleksi, bisep berkontraksi dan trisep relaksasi; saat ekstensi, trisep berkontraksi dan bisep relaksasi."},
+  // 16
+  {topic:"Sistem Otot",
+   stimulus:"Seorang dokter mengamati jaringan otot pasien di bawah mikroskop. Terlihat sel-sel berbentuk silindris, tidak bercabang, berlurik, dan memiliki banyak inti sel di tepi.",
+   text:"Berdasarkan ciri tersebut, jenis otot yang diamati adalah…",
+   opts:["Otot polos","Otot jantung","Otot lurik/rangka","Otot viseral","Otot involunter"],
+   ans:2,
+   exp:"Otot lurik (rangka): silindris, tidak bercabang, berlurik melintang, multinukleat (inti di tepi). Berbeda dengan otot jantung yang bercabang dan otot polos yang tidak berlurik."},
+  // 17
+  {topic:"Kelainan Rangka",
+   stimulus:"Seorang remaja berusia 15 tahun mengeluh nyeri punggung. Setelah diperiksa dokter, tulang belakangnya mengalami kelengkungan ke samping (lateral).",
+   text:"Kelainan rangka yang dialami remaja tersebut adalah…",
+   opts:["Lordosis","Kifosis","Skoliosis","Osteoporosis","Rakitis"],
+   ans:2,
+   exp:"Skoliosis adalah kelainan tulang belakang yang bengkok ke samping (lateral). Lordosis bengkok ke depan (lumbar), kifosis bengkok ke belakang (punggung bungkuk)."},
+  // 18
+  {topic:"Sistem Peredaran Darah – Pembuluh",
+   text:"Pembuluh darah yang membawa darah kaya oksigen dari paru-paru ke jantung adalah…",
+   opts:["Arteri pulmonalis","Vena pulmonalis","Aorta","Vena cava","Arteri koronaria"],
+   ans:1,
+   exp:"Vena pulmonalis membawa darah kaya O₂ dari paru-paru ke atrium kiri jantung. Arteri pulmonalis sebaliknya membawa darah kaya CO₂ dari jantung ke paru-paru."},
+  // 19
+  {topic:"Kelainan Darah",
+   text:"Kelainan darah yang disebabkan oleh kekurangan faktor pembekuan darah sehingga darah sukar membeku disebut…",
+   opts:["Anemia","Leukemia","Hemofilia","Talasemia","Trombositopenia"],
+   ans:2,
+   exp:"Hemofilia adalah penyakit genetik terpaut kromosom X yang menyebabkan kekurangan faktor pembekuan darah (faktor VIII atau IX), sehingga luka sukar sembuh."},
+  // 20
+  {topic:"Sistem Peredaran Darah – Rhesus",
+   text:"Seorang ibu bergolongan darah Rh⁻ mengandung janin bergolongan darah Rh⁺. Pada kehamilan kedua dengan janin Rh⁺, kemungkinan yang terjadi adalah…",
+   opts:["Janin aman karena ibu sudah kebal","Janin mengalami eritroblastosis fetalis akibat antibodi anti-Rh ibu menyerang eritrosit janin","Ibu mengalami anemia berat","Janin lahir prematur tanpa komplikasi","Tidak ada dampak apapun"],
+   ans:1,
+   exp:"Kehamilan pertama ibu Rh⁻ dengan janin Rh⁺ mensensitisasi ibu (membentuk antibodi anti-Rh). Pada kehamilan kedua, antibodi tersebut menembus plasenta dan menghancurkan eritrosit janin → eritroblastosis fetalis."},
+  // 21
+  {topic:"Sistem Imun – Kekebalan Aktif",
+   text:"Kekebalan aktif alami diperoleh seseorang melalui…",
+   opts:["Pemberian vaksin","Injeksi serum","Infeksi penyakit kemudian sembuh","Transfer antibodi dari ibu ke bayi lewat ASI","Pemberian antibiotik"],
+   ans:2,
+   exp:"Kekebalan aktif alami terjadi ketika tubuh memproduksi antibodi sendiri setelah terinfeksi patogen secara alami dan berhasil sembuh."},
+  // 22
+  {topic:"Sistem Reproduksi – Gangguan Pria",
+   text:"Kondisi di mana testis tidak turun ke skrotum setelah bayi lahir disebut…",
+   opts:["Epididimitis","Orkitis","Kriptorkidisme","Varikokel","Impotensi"],
+   ans:2,
+   exp:"Kriptorkidisme (cryptorchidism) adalah kondisi testis yang gagal turun ke skrotum saat atau setelah kelahiran. Dapat memengaruhi kesuburan jika tidak ditangani."},
+  // 23
+  {topic:"Sistem Reproduksi – Hormon & Siklus",
+   stimulus:"Pada hari ke-14 siklus menstruasi, terjadi lonjakan hormon LH yang memicu ovulasi. Setelah ovulasi, folikel berubah menjadi korpus luteum yang menghasilkan progesteron.",
+   text:"Jika kadar progesteron tiba-tiba menurun drastis sebelum menstruasi, dampak yang terjadi adalah…",
+   opts:["Ovulasi terjadi lebih cepat","Dinding endometrium luruh lebih awal (menstruasi)","Pembentukan sel telur terhenti permanen","Peningkatan hormon estrogen mendadak","FSH berhenti diproduksi"],
+   ans:1,
+   exp:"Progesteron berfungsi mempertahankan endometrium. Jika kadarnya menurun, endometrium tidak dapat dipertahankan dan luruh, menyebabkan menstruasi."},
+  // 24
+  {topic:"Sistem Saraf – Refleks",
+   text:"Urutan jalur impuls pada gerak refleks yang benar adalah…",
+   opts:["Reseptor → saraf sensorik → otak → saraf motorik → efektor","Reseptor → saraf motorik → sumsum tulang belakang → saraf sensorik → efektor","Reseptor → saraf sensorik → sumsum tulang belakang → saraf motorik → efektor","Efektor → saraf sensorik → otak → saraf motorik → reseptor","Reseptor → otak → sumsum tulang belakang → efektor"],
+   ans:2,
+   exp:"Gerak refleks: Reseptor → saraf sensorik (aferen) → sumsum tulang belakang (pusat refleks) → saraf motorik (eferen) → efektor. Tidak melalui otak terlebih dahulu."},
+  // 25
+  {topic:"Sistem Ekskresi – Ginjal & Urin",
+   stimulus:"Hasil uji urine seorang pasien menunjukkan adanya glukosa dalam urine (glukosuria) dan protein dalam urine (proteinuria).",
+   text:"Berdasarkan data tersebut, gangguan yang kemungkinan dialami pasien adalah…",
+   opts:["Gagal jantung","Kerusakan pada tubulus kontortus proksimal yang mengganggu reabsorpsi","Kelebihan sekresi hormon ADH","Tersumbatnya ureter","Infeksi kandung kemih"],
+   ans:1,
+   exp:"Glukosuria dan proteinuria menunjukkan kerusakan tubulus kontortus proksimal (tempat reabsorpsi glukosa dan protein), sehingga zat-zat tersebut tidak diserap kembali dan ikut keluar bersama urine."},
+  // 26
+  {topic:"Sistem Pernapasan – Organ Atas",
+   text:"Urutan saluran pernapasan manusia dari luar ke dalam yang benar adalah…",
+   opts:["Hidung → laring → faring → trakea → bronkus → alveolus","Hidung → faring → laring → trakea → bronkus → alveolus","Hidung → trakea → faring → laring → bronkus → alveolus","Mulut → laring → faring → bronkus → trakea → alveolus","Hidung → faring → trakea → laring → bronkus → alveolus"],
+   ans:1,
+   exp:"Urutan benar: Hidung → faring → laring → trakea → bronkus → bronkiolus → alveolus. Faring sebelum laring karena faring adalah persimpangan saluran napas dan makan."},
+  // 27
+  {topic:"Gangguan Pernapasan",
+   text:"Pada saat inspirasi (menghirup napas), mekanisme yang terjadi adalah…",
+   opts:["Diafragma relaksasi, rongga dada mengecil, tekanan paru meningkat","Diafragma berkontraksi, rongga dada membesar, tekanan paru menurun","Otot interkostal relaksasi, tulang rusuk turun, udara keluar","Diafragma dan otot interkostal relaksasi, paru mengempis","Tekanan paru lebih tinggi dari tekanan atmosfer"],
+   ans:1,
+   exp:"Inspirasi: diafragma berkontraksi (mendatar) + otot interkostal eksternal berkontraksi → rongga dada membesar → tekanan paru turun di bawah atmosfer → udara masuk."},
+  // 28
+  {topic:"Sistem Pencernaan – Lemak",
+   stimulus:"Seseorang mengonsumsi makanan berlemak. Lemak dicerna secara mekanik dan kimiawi di saluran pencernaan.",
+   text:"Organ yang pertama kali mencerna lemak secara kimiawi dengan bantuan enzim lipase adalah…",
+   opts:["Mulut","Lambung","Usus halus (duodenum)","Usus besar","Hati"],
+   ans:2,
+   exp:"Pencernaan lemak secara kimiawi pertama terjadi di duodenum (usus dua belas jari) dengan bantuan lipase pankreas dan empedu dari hati. Enzim lipase lambung hanya sedikit berperan."},
+  // 29
+  {topic:"Fotosintesis – Reaksi Terang",
+   text:"Dalam reaksi terang fotosintesis, peran fotosistem I (P700) adalah…",
+   opts:["Memecah molekul air (fotolisis)","Mereduksi NADP⁺ menjadi NADPH","Menghasilkan ATP melalui fosforilasi substrat","Menangkap CO₂ dari udara","Memproduksi oksigen sebagai produk sampingan"],
+   ans:1,
+   exp:"Fotosistem I (P700) menyerap cahaya dan menggunakan energinya untuk mereduksi NADP⁺ menjadi NADPH, yang digunakan dalam siklus Calvin. Fotolisis air terjadi di fotosistem II."},
+  // 30
+  {topic:"Respirasi Anaerob",
+   text:"Pada proses fermentasi alkohol oleh ragi (Saccharomyces), produk akhir yang dihasilkan adalah…",
+   opts:["Asam laktat dan CO₂","Etanol dan CO₂","Asam asetat dan H₂O","ATP dan H₂O","Etanol dan H₂O"],
+   ans:1,
+   exp:"Fermentasi alkohol: Glukosa → 2 asam piruvat → 2 etanol (alkohol) + 2 CO₂ + 2 ATP. Reaksi ini terjadi tanpa oksigen dan dilakukan oleh ragi."},
+  // 31
+  {topic:"DNA – Nukleotida",
+   text:"Urutan komponen penyusun satu nukleotida DNA dari luar ke dalam adalah…",
+   opts:["Fosfat – gula deoksiribosa – basa nitrogen","Basa nitrogen – gula deoksiribosa – fosfat","Gula deoksiribosa – fosfat – basa nitrogen","Fosfat – basa nitrogen – gula deoksiribosa","Basa nitrogen – fosfat – gula deoksiribosa"],
+   ans:0,
+   exp:"Nukleotida DNA tersusun atas: gugus fosfat (terluar) – gula deoksiribosa (5 karbon) – basa nitrogen. Basa nitrogen menempel pada gula, gula terikat dengan fosfat."},
+  // 32
+  {topic:"Pembelahan Sel",
+   text:"Pada fase mitosis, pemisahan kromatid saudara ke kutub sel yang berlawanan terjadi pada fase…",
+   opts:["Profase","Metafase","Anafase","Telofase","Interfase"],
+   ans:2,
+   exp:"Anafase adalah fase pembelahan mitosis di mana sentromer membelah dan kromatid saudara ditarik ke kutub berlawanan oleh serat gelendong pembelahan."},
+  // 33
+  {topic:"Genetika Populasi – Hardy-Weinberg",
+   text:"Dalam suatu populasi, frekuensi alel resesif (q) untuk sifat tertentu adalah 0,4. Berdasarkan Hukum Hardy-Weinberg, frekuensi individu homozigot dominan (p²) adalah…",
+   opts:["0,16","0,36","0,48","0,64","0,84"],
+   ans:1,
+   exp:"p + q = 1, maka p = 1 – 0,4 = 0,6. Frekuensi homozigot dominan = p² = 0,6² = 0,36."},
+  // 34
+  {topic:"Gen Letal & Persilangan",
+   text:"Gen letal adalah gen yang dalam kondisi tertentu dapat menyebabkan kematian individu. Persilangan tikus kuning (AyA) × tikus kuning (AyA) menghasilkan rasio fenotipe…",
+   opts:["3 kuning : 1 normal","2 kuning : 1 normal","1 kuning : 1 normal","4 kuning : 0 normal","1 kuning : 2 normal : 1 mati"],
+   ans:1,
+   exp:"Genotipe Ay= letal jika homozigot. AyAy mati. Hasil persilangan AyA × AyA: AyAy (mati) : AyA (kuning) : AA (normal) = 1:2:1. Dari yang hidup: 2 kuning : 1 normal."},
+  // 35
+  {topic:"Interaksi Gen",
+   stimulus:"Pada persilangan ayam berpial rose (RRpp) × ayam berpial pea (rrPP), dihasilkan F1 semua berpial walnut (RrPp). Ketika F1 disilangkan sesamanya…",
+   text:"Rasio fenotipe yang dihasilkan pada F2 adalah…",
+   opts:["9 walnut : 3 rose : 3 pea : 1 single","3 walnut : 1 single","12 walnut : 3 rose : 1 single","9 walnut : 7 single","1 : 1 : 1 : 1"],
+   ans:0,
+   exp:"Interaksi gen pial ayam: R_P_ = walnut, R_pp = rose, rrP_ = pea, rrpp = single. Rasio F2: 9 walnut : 3 rose : 3 pea : 1 single."},
+  // 36
+  {topic:"Mutasi Kromosom",
+   text:"Sindrom Down (trisomi 21) disebabkan oleh kelainan kromosom berupa…",
+   opts:["Delesi kromosom 21","Inversi kromosom 21","Nondisjunction kromosom 21 sehingga individu memiliki 3 kromosom 21","Translokasi kromosom 21","Duplikasi kromosom 21"],
+   ans:2,
+   exp:"Sindrom Down (47, XX/XY +21) disebabkan nondisjunction (gagal berpisah) kromosom 21 saat meiosis, menghasilkan sel telur/sperma dengan 2 kromosom 21, sehingga individu memiliki 3 kromosom 21 (trisomi)."},
+  // 37
+  {topic:"Evolusi – Seleksi Alam",
+   text:"Peristiwa berikut yang paling tepat menggambarkan seleksi alam adalah…",
+   opts:["Perkawinan antara dua individu yang berbeda ras","Mutasi gen akibat radiasi sinar UV","Kupu-kupu berwarna gelap lebih banyak bertahan hidup di daerah industri yang berpolusi dibanding kupu-kupu berwarna terang","Pembudidayaan tanaman dengan rekayasa genetika","Migrasi hewan ke tempat baru"],
+   ans:2,
+   exp:"Industrial melanism (kupu-kupu Biston betularia) adalah contoh klasik seleksi alam: di daerah industri berpolusi, warna gelap memberikan kamuflase lebih baik sehingga lebih banyak bertahan hidup."},
+  // 38
+  {topic:"Bioteknologi Modern",
+   text:"Prinsip dasar bioteknologi modern yang membedakannya dari bioteknologi konvensional adalah…",
+   opts:["Memanfaatkan mikroorganisme secara langsung","Menggunakan proses fermentasi","Memanipulasi materi genetik (DNA rekombinan) secara langsung","Menggunakan bahan alami tanpa rekayasa","Dilakukan dalam skala kecil"],
+   ans:2,
+   exp:"Bioteknologi modern ditandai oleh manipulasi langsung terhadap materi genetik (DNA rekombinan/rekayasa genetika), berbeda dengan bioteknologi konvensional yang hanya memanfaatkan organisme secara alami."},
+  // 39
+  {topic:"Bioteknologi – Evaluasi",
+   text:"Salah satu dampak negatif dari penggunaan tanaman transgenik (GMO) terhadap lingkungan adalah…",
+   opts:["Meningkatnya keanekaragaman genetik tanaman liar","Berkurangnya penggunaan pestisida secara drastis","Kemungkinan terjadinya transfer gen ke tanaman liar yang menciptakan gulma super resisten","Meningkatnya populasi serangga penyerbuk","Perbaikan kualitas tanah secara alami"],
+   ans:2,
+   exp:"Risiko ekologis GMO antara lain: gen resistensi dapat berpindah ke tanaman liar melalui penyerbukan silang, menciptakan 'gulma super' yang sulit dikendalikan, mengganggu keseimbangan ekosistem."},
+  // 40
+  {topic:"Evolusi – Teori Sintetik",
+   text:"Menurut teori evolusi sintetik (Neo-Darwinisme), perubahan frekuensi alel dalam suatu populasi dapat disebabkan oleh beberapa faktor. Yang BUKAN merupakan faktor tersebut adalah…",
+   opts:["Seleksi alam","Mutasi gen","Aliran gen (gene flow)","Genetic drift","Pewarisan sifat yang didapat semasa hidup (Lamarckisme)"],
+   ans:4,
+   exp:"Teori sintetik (Neo-Darwinisme) menolak Lamarckisme (pewarisan sifat yang diperoleh). Faktor perubahan frekuensi alel menurut teori ini: mutasi, seleksi alam, genetic drift, gene flow, dan perkawinan tidak acak."}
+];
+
+let userAnswers = new Array(40).fill(null);
+let submitted = false;
+
+function buildQuiz(){
+  const c = document.getElementById('quizContainer');
+  questions.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-'+i;
+    let html = `<div class="q-num">Soal ${i+1}</div><div class="q-topic">📌 ${q.topic}</div>`;
+    if(q.stimulus) html += `<div class="q-stimulus">📋 ${q.stimulus}</div>`;
+    html += `<div class="q-text">${q.text}</div><div class="options" id="opts-${i}">`;
+    const letters = ['A','B','C','D','E'];
+    q.opts.forEach((o,j)=>{
+      html += `<div class="opt" id="opt-${i}-${j}" onclick="selectOpt(${i},${j})">
+        <span class="opt-letter">${letters[j]}</span><span>${o}</span></div>`;
+    });
+    html += `</div><div class="explanation" id="exp-${i}"><strong>💡 Pembahasan:</strong>${q.exp}</div>`;
+    card.innerHTML = html;
+    c.appendChild(card);
+  });
+}
+
+function selectOpt(qi, oi){
+  if(submitted) return;
+  const prev = userAnswers[qi];
+  if(prev !== null){
+    document.getElementById(`opt-${qi}-${prev}`).classList.remove('selected');
+  }
+  userAnswers[qi] = oi;
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  document.getElementById('card-'+qi).classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = userAnswers.filter(a=>a!==null).length;
+  const pct = (answered/40)*100;
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = answered+' / 40';
+  if(answered === 40){
+    document.getElementById('submitHint').textContent = 'Semua soal sudah dijawab! Siap dikumpulkan ✅';
+    document.getElementById('submitHint').style.color = '#16a34a';
+  }
+}
+
+function submitQuiz(){
+  if(submitted) return;
+  submitted = true;
+  let benar = 0;
+  questions.forEach((q,i)=>{
+    const ua = userAnswers[i];
+    const opts = document.getElementById('opts-'+i).querySelectorAll('.opt');
+    opts.forEach(o=>o.style.cursor='default');
+    if(ua !== null){
+      if(ua === q.ans){
+        benar++;
+        document.getElementById(`opt-${i}-${ua}`).classList.remove('selected');
+        document.getElementById(`opt-${i}-${ua}`).classList.add('correct');
+      } else {
+        document.getElementById(`opt-${i}-${ua}`).classList.remove('selected');
+        document.getElementById(`opt-${i}-${ua}`).classList.add('wrong');
+        document.getElementById(`opt-${i}-${q.ans}`).classList.add('correct');
+      }
+    } else {
+      document.getElementById(`opt-${i}-${q.ans}`).classList.add('correct');
+    }
+    document.getElementById('exp-'+i).classList.add('show');
+  });
+
+  const salah = userAnswers.filter((a,i)=>a!==null && a!==questions[i].ans).length;
+  const kosong = userAnswers.filter(a=>a===null).length;
+  const nilai = Math.round((benar/40)*100);
+
+  // Rank
+  let emoji, title, badge, badgeColor;
+  if(nilai >= 90){ emoji='🏆'; title='Luar Biasa!'; badge='Peringkat A+'; badgeColor='#dcfce7'; }
+  else if(nilai >= 80){ emoji='🥇'; title='Hebat!'; badge='Peringkat A'; badgeColor='#dcfce7'; }
+  else if(nilai >= 70){ emoji='🥈'; title='Bagus!'; badge='Peringkat B'; badgeColor='#dbeafe'; }
+  else if(nilai >= 60){ emoji='🥉'; title='Cukup Baik'; badge='Peringkat C'; badgeColor='#fef3c7'; }
+  else { emoji='📚'; title='Semangat Belajar!'; badge='Perlu Belajar Lagi'; badgeColor='#fee2e2'; }
+
+  document.getElementById('resEmoji').textContent = emoji;
+  document.getElementById('resTitle').textContent = title;
+  document.getElementById('resScore').textContent = nilai;
+  document.getElementById('resSub').textContent = `Nilai dari 100 • ${benar} soal benar`;
+  document.getElementById('resBadge').textContent = badge;
+  document.getElementById('resBadge').style.background = badgeColor;
+  document.getElementById('resBenar').textContent = benar;
+  document.getElementById('resSalah').textContent = salah;
+  document.getElementById('resKosong').textContent = kosong;
+  document.getElementById('resultOverlay').classList.add('show');
+  document.getElementById('btnSubmit').disabled = true;
+}
+
+function closeResult(){
+  document.getElementById('resultOverlay').classList.remove('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildQuiz();
+updateProgress();
+</script>
+</body>
+</html>
